@@ -401,7 +401,7 @@ const properties: INodeProperties[] = [
 								displayName: 'Type',
 								name: 'type',
 								type: 'options',
-								default: '',
+								default: 'text',
 								options: [
 									{ name: 'Text', value: 'text' },
 									// eslint-disable-next-line n8n-nodes-base/node-param-display-name-miscased

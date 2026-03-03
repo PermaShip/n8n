@@ -960,6 +960,84 @@ describe('OpenAI Responses Helper Functions', () => {
 			});
 		});
 
+		it('should handle text format configuration with empty string type (defaults to text format)', async () => {
+			const executeFunctions = createExecuteFunctionsMock({});
+			const options = {
+				model: 'gpt-4',
+				messages: [
+					{
+						role: 'user',
+						type: 'text',
+						content: 'Hello',
+					},
+				],
+				options: {
+					textFormat: {
+						textOptions: {
+							type: '',
+							verbosity: 'low',
+						},
+					},
+				},
+				builtInTools: undefined,
+				tools: undefined,
+			};
+
+			const result = await createRequest.call(executeFunctions, 0, options);
+
+			expect(result).toEqual({
+				model: 'gpt-4',
+				input: [
+					{
+						role: 'user',
+						content: [{ type: 'input_text', text: 'Hello' }],
+					},
+				],
+				parallel_tool_calls: true,
+				store: true,
+				text: {
+					verbosity: 'low',
+					format: {
+						type: 'text',
+					},
+				},
+				background: false,
+			});
+		});
+
+		it('should not include text in request when textFormat option is absent', async () => {
+			const executeFunctions = createExecuteFunctionsMock({});
+			const options = {
+				model: 'gpt-4',
+				messages: [
+					{
+						role: 'user',
+						type: 'text',
+						content: 'Hello',
+					},
+				],
+				options: {},
+				builtInTools: undefined,
+				tools: undefined,
+			};
+
+			const result = await createRequest.call(executeFunctions, 0, options);
+
+			expect(result).not.toHaveProperty('text');
+			expect(result).toEqual({
+				model: 'gpt-4',
+				input: [
+					{
+						role: 'user',
+						content: [{ type: 'input_text', text: 'Hello' }],
+					},
+				],
+				parallel_tool_calls: true,
+				store: true,
+				background: false,
+			});
+		});
+
 		it('should handle built-in tools - web search', async () => {
 			const executeFunctions = createExecuteFunctionsMock({});
 			const options = {
