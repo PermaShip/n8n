@@ -187,9 +187,9 @@ export async function createRequest(
 				},
 				...body.input,
 			];
-		} else if (textOptions.type === 'text') {
+		} else {
 			textConfig.format = {
-				type: textOptions.type,
+				type: 'text',
 			};
 		}
 
